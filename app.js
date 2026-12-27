@@ -22,7 +22,7 @@
   let state = loadState();
   let ui = {
     activeTab: 'workout',
-    warmupOpen: true,
+    warmupOpen: false,
     openSwapSlot: null,
     openCuesSlot: null,
     expandedHistoryIdx: null,
@@ -319,7 +319,8 @@
   // ---------- Finisher Timer ----------
   function resetFinisherTimer(day, modeOverride = null) {
     stopFinisherTimer();
-    const fin = day.finisher;
+    const fin = day && day.finisher;
+    if (!fin) return;
     const mode = modeOverride || fin.mode;
     finisherTimer.mode = mode;
     if (mode === 'intervals') {
@@ -493,9 +494,7 @@
       totalSets += exState.sets.length;
       doneSets += exState.sets.filter((s) => s.done).length;
     }
-    const totalItems = totalSets + 1; // + finisher
-    const doneItems = doneSets + (session.finisherDone ? 1 : 0);
-    return { totalSets, doneSets, totalItems, doneItems };
+    return { totalSets, doneSets, totalItems: totalSets, doneItems: doneSets };
   }
 
   function renderDaySummary(day, session) {
@@ -591,9 +590,11 @@
           }
         }
 
-        const isTimed = /\d+s\b/.test(ex.reps);
-        const repHeader = isTimed ? 'Sec' : 'Reps';
-        const isBodyweight = ['wide-box-squat', 'push-ups', 'pull-ups', 'plank-shoulder-taps'].includes(variant.id);
+        const isTimed = /\d+\s*s\b/.test(ex.reps);
+        const isDist = /\d+\s*m\b/.test(ex.reps);
+        const repHeader = isDist ? 'Meters' : isTimed ? 'Sec' : 'Reps';
+        const isBodyweight = ['plank', 'plank-hands-bench', 'bodyweight-box-squat', 'wall-sit', 'dead-bug'].includes(variant.id);
+        const weightPlaceholder = isBodyweight ? 'BW' : (ex.startPlaceholder || unit);
 
         return `
           <article class="exercise-card${allDone ? ' all-done' : ''}" data-slot="${ex.slotId}">
@@ -662,7 +663,7 @@
                       type="text"
                       inputmode="decimal"
                       class="set-input"
-                      placeholder="${isBodyweight ? 'BW' : unit}"
+                      placeholder="${escapeHtml(weightPlaceholder)}"
                       value="${escapeHtml(set.weight)}"
                       data-field="weight"
                       data-slot="${ex.slotId}"
@@ -702,52 +703,8 @@
   }
 
   function renderFinisher() {
-    const day = getDay(state.selectedDayId);
-    const session = ensureActiveSession(day.id);
-    const fin = day.finisher;
     const card = document.getElementById('finisherCard');
-    card.classList.toggle('done', !!session.finisherDone);
-
-    const isIntervals = finisherTimer.mode === 'intervals';
-    const phaseLabel = isIntervals
-      ? finisherTimer.phase === 'hard'
-        ? 'Hard Push'
-        : 'Easy Recovery'
-      : 'Steady Zone 2';
-    const subLabel = isIntervals
-      ? `Round ${finisherTimer.round} of ${finisherTimer.rounds} · ${finisherTimer.workSec}s hard / ${finisherTimer.restSec}s easy`
-      : `${fin.totalMin} min low-impact steady pace`;
-
-    card.innerHTML = `
-      <div class="finisher-top">
-        <div>
-          <h3 class="ex-name">${escapeHtml(fin.name)}</h3>
-          <div class="ex-meta">Alternative: ${escapeHtml(fin.swapName)}</div>
-        </div>
-        <button type="button" class="set-check-btn${session.finisherDone ? ' checked' : ''}" id="finisherDoneBtn" aria-label="Mark finisher complete">✓</button>
-      </div>
-
-      <div class="finisher-mode-toggle">
-        <button type="button" class="mini-btn${!isIntervals ? ' active' : ''}" data-fin-mode="steady">Steady (${fin.totalMin}m)</button>
-        <button type="button" class="mini-btn${isIntervals ? ' active' : ''}" data-fin-mode="intervals">Intervals (60s/60s)</button>
-      </div>
-
-      <div class="finisher-timer-box">
-        <div id="finisherPhase" class="finisher-phase${isIntervals ? ` ${finisherTimer.phase}` : ''}">${phaseLabel}</div>
-        <div id="finisherClock" class="finisher-clock">${formatTime(finisherTimer.remainingSec)}</div>
-        <div id="finisherSub" class="finisher-sub">${subLabel}</div>
-        <div class="finisher-btn-row">
-          <button type="button" class="btn ${finisherTimer.running ? 'btn-secondary' : 'btn-accent'} btn-sm" id="finisherStartPauseBtn">
-            ${finisherTimer.running ? 'Pause' : 'Start Timer'}
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="finisherResetBtn">Reset</button>
-        </div>
-      </div>
-
-      <div class="cues-box" style="margin-top:12px">
-        <ul>${fin.cues.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
-      </div>
-    `;
+    if (!card) return;
   }
 
   function renderWorkoutTab() {
@@ -886,8 +843,8 @@
         <div class="stat-label">Sets Done</div>
       </div>
       <div class="stat-card">
-        <div class="stat-value">${session.finisherDone ? '✓' : '—'}</div>
-        <div class="stat-label">Finisher</div>
+        <div class="stat-value">${day.shortName}</div>
+        <div class="stat-label">Session</div>
       </div>
     `;
 
@@ -1149,8 +1106,9 @@
       }
     });
 
-    // Finisher interactions
-    document.getElementById('finisherCard').addEventListener('click', (e) => {
+    // Finisher interactions (optional)
+    const finEl = document.getElementById('finisherCard');
+    if (finEl) finEl.addEventListener('click', (e) => {
       if (e.target.closest('#finisherDoneBtn')) {
         markSessionStarted();
         state.activeSession.finisherDone = !state.activeSession.finisherDone;
