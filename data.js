@@ -1,10 +1,11 @@
-// 3-Day Full-Body Fat-Loss & Tendon-Safe Gym Routine
-// Tailored for: returning after a break, 50-60 min sessions, commercial gym (~85% machines),
-// belly-clearance friendly setups, and right tennis elbow / right knee / right Achilles care.
+// 3-Day Full-Body Gym Routine
+// Custom user routine with tendon-safe cues & swaps for right tennis elbow,
+// right knee tendinopathy, and right Achilles tendinopathy.
 
 window.GYM_ROUTINE = {
+  version: 2,
   weeklyGoal: 3,
-  programName: '3-Day Fat Loss & Tendon-Safe',
+  programName: '3-Day Gym Routine',
   tendonZones: [
     { id: 'elbow', label: 'Right Elbow', detail: 'Tennis elbow' },
     { id: 'knee', label: 'Right Knee', detail: 'Knee tendinopathy' },
@@ -14,9 +15,9 @@ window.GYM_ROUTINE = {
     {
       id: 'dayA',
       shortName: 'Day A',
-      title: 'Full Body + Triceps',
-      subtitle: 'Quads · Chest · Back · Hamstrings · Triceps · Core',
-      estimatedMin: '50–55 min',
+      title: 'Quads, Push, Row & Carries',
+      subtitle: 'Leg Ext · Incline DB · Row · Pallof · Shoulder Press · Farmers Walk',
+      estimatedMin: '50–60 min',
       warmup: [
         {
           id: 'wu-a-1',
@@ -32,9 +33,9 @@ window.GYM_ROUTINE = {
         },
         {
           id: 'wu-a-3',
-          name: 'Shoulder Circles + Light Forearm Warm-up',
+          name: 'Shoulder Circles + Forearm Warm-up',
           prescription: '1–2 min · pain-free range',
-          note: 'Gentle wrist mobility and scapular squeezes.'
+          note: 'Gentle wrist mobility and scapular squeezes before pressing and carries.'
         }
       ],
       exercises: [
@@ -48,22 +49,21 @@ window.GYM_ROUTINE = {
           variants: [
             {
               id: 'leg-extension',
-              name: 'Leg Extension Machine',
+              name: 'Leg Extension',
               badge: 'Knee-friendly · Open hip',
               cues: [
-                'Set the backrest so knees align with the machine pivot.',
+                'Align knees with the machine pivot point.',
                 'Lower slowly for 3 full seconds to load the knee tendon safely.',
-                'Stay in a comfortable range (skip full lock-out if knee feels sharp).'
+                'Stay in a pain-free range (skip hard lock-out if knee feels sharp).'
               ]
             },
             {
               id: 'wide-box-squat',
-              name: 'Wide-Stance Bodyweight Box Squat',
-              badge: 'Swap · No machine needed',
+              name: 'Wide-Stance Box Squat',
+              badge: 'Swap · No machine',
               cues: [
-                'Stand wider than shoulders with toes turned out ~30° so knees clear your belly.',
-                'Sit back slowly (3s) to a bench, pause lightly, stand up tall.',
-                'Start with bodyweight only before adding a light dumbbell.'
+                'Stand wider than shoulders with toes turned out ~30°.',
+                'Sit back slowly (3s) to a bench, tap lightly, stand tall.'
               ]
             }
           ]
@@ -77,11 +77,11 @@ window.GYM_ROUTINE = {
           tempo: '3s down',
           variants: [
             {
-              id: 'incline-db-neutral-press',
-              name: 'Neutral-Grip Incline DB Press',
-              badge: 'Elbow-safe grip',
+              id: 'incline-db-press',
+              name: 'Incline DB Press',
+              badge: 'Use neutral grip for elbow',
               cues: [
-                'Set bench to 30° incline; keep palms facing each other (neutral grip).',
+                'Set bench to ~30° incline; palms facing each other (neutral) keeps right elbow calm.',
                 'Keep elbows at ~45° from your torso and wrists straight.',
                 'Lower slowly for 3 seconds; stop 2–3 reps shy of failure.'
               ]
@@ -89,20 +89,10 @@ window.GYM_ROUTINE = {
             {
               id: 'machine-chest-press',
               name: 'Machine Chest Press',
-              badge: 'Swap · Easy setup',
+              badge: 'Swap · Machine',
               cues: [
-                'Use neutral handles if your machine has them.',
-                'Adjust seat so handles line up with mid-chest.',
-                'Control the return for 3 seconds without letting shoulders roll forward.'
-              ]
-            },
-            {
-              id: 'flat-db-neutral-press',
-              name: 'Flat Neutral-Grip DB Press',
-              badge: 'Swap · Dumbbells',
-              cues: [
-                'Palms facing each other to keep outer elbow calm.',
-                'Lower smoothly until elbows reach bench level.'
+                'Use neutral handles if available and line handles with mid-chest.',
+                'Control the return for 3 seconds.'
               ]
             }
           ]
@@ -116,111 +106,36 @@ window.GYM_ROUTINE = {
           tempo: '3s return',
           variants: [
             {
-              id: 'chest-supported-neutral-row',
-              name: 'Chest-Supported Row (Neutral Grip)',
-              badge: 'Elbow & back friendly',
+              id: 'machine-row',
+              name: 'Machine Row',
+              badge: 'Neutral grip · Chest supported',
               cues: [
-                'Use vertical (neutral) handles and a relaxed hook grip — do not death-grip.',
-                'Pull elbows toward your hips and squeeze shoulder blades together.',
-                'Lower slowly for 3 seconds.'
+                'Use vertical (neutral) handles and a relaxed hook grip — avoid death-gripping.',
+                'Pull elbows toward hips and squeeze shoulder blades together.',
+                'Control the weight back for 3 seconds.'
               ]
             },
             {
               id: 'seated-cable-row-vbar',
-              name: 'Seated Cable Row (V-Bar Neutral)',
-              badge: 'Swap · Cable station',
+              name: 'Seated Cable Row (V-Bar)',
+              badge: 'Swap · Cable',
               cues: [
-                'Sit tall with a slight knee bend and neutral V-handle.',
-                'Pull to lower ribs without swinging your torso.'
-              ]
-            },
-            {
-              id: 'single-arm-machine-row',
-              name: 'Single-Arm Machine Row',
-              badge: 'Swap · Machine',
-              cues: [
-                'Use neutral handle; brace chest against the pad.',
-                'Keep wrist straight throughout the pull.'
+                'Sit upright with neutral V-handle; pull to lower ribs without swinging.'
               ]
             }
           ]
         },
         {
           slotId: 'a-4',
-          muscle: 'Hamstrings',
-          sets: 3,
-          reps: '12',
-          restSec: 75,
-          tempo: '3s return',
-          variants: [
-            {
-              id: 'seated-leg-curl',
-              name: 'Seated Leg Curl',
-              badge: 'Zero knee-cap pressure',
-              cues: [
-                'Position the ankle pad just above the heel — avoid pressing directly onto the Achilles tendon.',
-                'Pull smoothly with hamstrings and return slowly for 3 seconds.'
-              ]
-            },
-            {
-              id: 'lying-leg-curl',
-              name: 'Lying Leg Curl Machine',
-              badge: 'Swap · Machine',
-              cues: [
-                'Keep hips pressed down on the pad; do not arch lower back.',
-                'Pad sits above the Achilles; lower slowly.'
-              ]
-            },
-            {
-              id: 'cable-pull-through',
-              name: 'Cable Pull-Through (Rope)',
-              badge: 'Swap · Standing hinge',
-              cues: [
-                'Stand facing away from low pulley with wide stance for belly clearance.',
-                'Hinge hips back with soft knees, then squeeze glutes to stand tall.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'a-5',
-          muscle: 'Triceps',
-          sets: 3,
-          reps: '12–15',
-          restSec: 60,
-          tempo: '2–3s up',
-          variants: [
-            {
-              id: 'cable-rope-pushdown',
-              name: 'Cable Rope Triceps Pushdown',
-              badge: 'Elbow-safe arms',
-              cues: [
-                'Keep elbows pinned lightly to your sides and wrists neutral.',
-                'Use light-to-moderate weight; stop if outer right elbow passes 2–3/10.'
-              ]
-            },
-            {
-              id: 'machine-triceps-extension',
-              name: 'Machine Triceps Extension (Light)',
-              badge: 'Swap · Machine',
-              cues: [
-                'Keep grip relaxed and elbows lined up with the pivot.',
-                'Smooth tempo — no snapping into lockout.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'a-6',
           muscle: 'Core',
-          sets: 2,
+          sets: 3,
           reps: '12 / side',
           restSec: 45,
           tempo: '2s hold',
           variants: [
             {
-              id: 'standing-pallof-press',
-              name: 'Standing Cable Pallof Press',
+              id: 'pallof-press',
+              name: 'Pallof Press',
               badge: 'Standing · Zero floor setup',
               cues: [
                 'Stand sideways to a chest-height cable, hands at sternum.',
@@ -232,8 +147,62 @@ window.GYM_ROUTINE = {
               name: 'Seated Ab Crunch Machine',
               badge: 'Swap · Machine',
               cues: [
-                'Exhale as you curl ribs toward pelvis; avoid pulling hard with hands/elbows.',
-                'Use moderate weight and slow control.'
+                'Curl ribs toward pelvis using abs; keep hands light on the handles.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'a-5',
+          muscle: 'Shoulders',
+          sets: 3,
+          reps: '10–12',
+          restSec: 75,
+          tempo: '3s down',
+          variants: [
+            {
+              id: 'shoulder-press',
+              name: 'Shoulder Press',
+              badge: 'Neutral grip preferred',
+              cues: [
+                'Use neutral-grip machine handles or seated neutral-grip dumbbells.',
+                'Keep ribs down (do not over-arch lower back) and wrists stacked over elbows.'
+              ]
+            },
+            {
+              id: 'seated-db-shoulder-press',
+              name: 'Seated DB Shoulder Press (Neutral)',
+              badge: 'Swap · Dumbbells',
+              cues: [
+                'High incline bench (~80°), palms facing each other, slow 3s lower.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'a-6',
+          muscle: 'Carries & Conditioning',
+          sets: 3,
+          reps: '30–40s',
+          restSec: 60,
+          tempo: 'Steady walk',
+          variants: [
+            {
+              id: 'farmers-walk',
+              name: 'Farmers Walk',
+              badge: 'Watch right elbow grip',
+              cues: [
+                'Stand tall, shoulders packed back and down, short controlled steps.',
+                'Tennis elbow tip: use straps or keep weight moderate so your outer forearm stays ≤ 3/10.',
+                'Achilles tip: walk smoothly flat-footed — avoid bouncing on toes.'
+              ]
+            },
+            {
+              id: 'suitcase-carry-light',
+              name: 'Light Suitcase Carry (1 Side)',
+              badge: 'Swap · Lighter grip',
+              cues: [
+                'Hold one lighter dumbbell and walk tall without leaning sideways; switch hands.'
               ]
             }
           ]
@@ -241,26 +210,25 @@ window.GYM_ROUTINE = {
       ],
       finisher: {
         id: 'fin-a',
-        name: 'Stationary Bike Intervals',
-        swapName: 'Elliptical Steady (14 min)',
+        name: 'Stationary Bike Intervals (Optional)',
+        swapName: 'Elliptical Steady (12 min)',
         mode: 'intervals',
-        rounds: 7,
+        rounds: 6,
         workSec: 60,
         restSec: 60,
-        totalMin: 14,
+        totalMin: 12,
         cues: [
           'Zero impact for right knee & Achilles.',
-          'Hard minute: brisk cadence / moderate-hard resistance (RPE 7–8, breathing heavy).',
-          'Easy minute: light spin to recover. Set seat height so knee has a slight bend at the bottom.'
+          'Hard minute: brisk cadence / moderate-hard resistance; Easy minute: light spin.'
         ]
       }
     },
     {
       id: 'dayB',
       shortName: 'Day B',
-      title: 'Full Body + Biceps',
-      subtitle: 'Squat · Pulldown · Glutes/Hinge · Shoulders · Biceps · Core',
-      estimatedMin: '50–55 min',
+      title: 'Hinge, Push, Pull & Carries',
+      subtitle: 'Leg Curl · Chest Press · Lat Pulldown · Shoulder-Tap Plank · Deadlift · Farmers Walk',
+      estimatedMin: '50–60 min',
       warmup: [
         {
           id: 'wu-b-1',
@@ -272,283 +240,45 @@ window.GYM_ROUTINE = {
           id: 'wu-b-2',
           name: 'Light Leg Extension Isometric Hold',
           prescription: '2 × 30s · light weight (~60° bend)',
-          note: 'Knee tendon warm-up before box squats.'
+          note: 'Knee tendon prep before lower-body work.'
         },
         {
           id: 'wu-b-3',
-          name: 'Arm Circles + Scapular Pulls',
+          name: 'Hip Hinges (Bodyweight) + Shoulder Circles',
           prescription: '1–2 min · easy',
-          note: 'Loosen shoulders before overhead and pulldown work.'
+          note: 'Groove flat-back hip hinge before deadlifts.'
         }
       ],
       exercises: [
         {
           slotId: 'b-1',
-          muscle: 'Quads & Glutes',
+          muscle: 'Hamstrings',
           sets: 3,
-          reps: '10–12',
-          restSec: 90,
-          tempo: '3s down',
+          reps: '12',
+          restSec: 75,
+          tempo: '3s return',
           variants: [
             {
-              id: 'wide-box-squat',
-              name: 'Wide-Stance Box Squat',
-              badge: 'Belly-clear · Bodyweight first',
+              id: 'leg-curl',
+              name: 'Leg Curl',
+              badge: 'Pad above Achilles',
               cues: [
-                'Feet wider than shoulders, toes angled ~30° out so knees track outside your belly.',
-                'Sit back slowly (3s) onto a bench (knee-height or slightly higher), tap lightly, stand tall.',
-                'Use bodyweight only for weeks 1–2; hold a light dumbbell only when knee stays ≤ 2/10.'
+                'Seated or lying leg curl — position ankle pad just above the heel, not directly on the Achilles.',
+                'Smooth curl in, slow 3-second return.'
               ]
             },
             {
-              id: 'leg-extension',
-              name: 'Leg Extension Machine',
-              badge: 'Swap · Seated machine',
+              id: 'lying-leg-curl',
+              name: 'Lying Leg Curl Machine',
+              badge: 'Swap · Lying',
               cues: [
-                'Controlled 3-second lowering, smooth push up.',
-                'Great fallback if your knee feels stiff on squats today.'
-              ]
-            },
-            {
-              id: 'smith-wide-box-squat',
-              name: 'Smith Machine Wide Box Squat',
-              badge: 'Swap · Guided bar',
-              cues: [
-                'Place feet slightly forward and wide; sit to a bench behind you.',
-                'Keep bar light and lower for 3 full seconds.'
+                'Keep hips pressed down on the pad; control the lowering phase.'
               ]
             }
           ]
         },
         {
           slotId: 'b-2',
-          muscle: 'Lats & Back',
-          sets: 3,
-          reps: '10–12',
-          restSec: 75,
-          tempo: '3s up',
-          variants: [
-            {
-              id: 'neutral-lat-pulldown',
-              name: 'Lat Pulldown (Neutral or Underhand)',
-              badge: 'Elbow-safe grip',
-              cues: [
-                'Use a neutral parallel handle (best for tennis elbow) or shoulder-width palms-up grip.',
-                'Pull elbows down toward your ribs; avoid flaring elbows or bending wrists.',
-                'Control the bar back up for 3 seconds.'
-              ]
-            },
-            {
-              id: 'assisted-pullup-neutral',
-              name: 'Assisted Pull-Up Machine (Neutral)',
-              badge: 'Swap · Machine',
-              cues: [
-                'Use the parallel neutral handles and generous counterweight.',
-                'Lower smoothly without dropping into dead hang.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'b-3',
-          muscle: 'Glutes & Hips',
-          sets: 3,
-          reps: '12–15',
-          restSec: 75,
-          tempo: '3s back',
-          variants: [
-            {
-              id: 'cable-pull-through',
-              name: 'Cable Pull-Through (Rope)',
-              badge: 'Open stance · Zero knee shear',
-              cues: [
-                'Face away from a low cable, rope between legs, wide stance.',
-                'Push hips straight back (soft knees), then drive hips forward and squeeze glutes.',
-                'Arms stay straight and relaxed — zero pulling with your right elbow.'
-              ]
-            },
-            {
-              id: 'hip-abduction-machine',
-              name: 'Seated Hip Abduction Machine',
-              badge: 'Swap · Seated machine',
-              cues: [
-                'Sit upright, push knees outward smoothly, pause 1s, return in 3s.',
-                'Builds hip stability that takes load off your knee.'
-              ]
-            },
-            {
-              id: 'glute-drive-machine',
-              name: 'Glute Drive / Hip Thrust Machine',
-              badge: 'Swap · Machine',
-              cues: [
-                'Only use if belt/pad sits comfortably across hips.',
-                'Drive through heels and pause 1s at the top.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'b-4',
-          muscle: 'Shoulders',
-          sets: 3,
-          reps: '10–12',
-          restSec: 75,
-          tempo: '3s down',
-          variants: [
-            {
-              id: 'machine-shoulder-press-neutral',
-              name: 'Machine Shoulder Press (Neutral Grip)',
-              badge: 'Elbow & shoulder friendly',
-              cues: [
-                'Use neutral handles (palms facing each other) if available.',
-                'Keep ribs down — do not over-arch lower back as you press.'
-              ]
-            },
-            {
-              id: 'seated-db-neutral-press',
-              name: 'Seated Neutral-Grip DB Press',
-              badge: 'Swap · Dumbbells',
-              cues: [
-                'Sit on a high-incline bench (~75–80°) with palms facing in.',
-                'Press smoothly overhead and lower for 3 seconds.'
-              ]
-            },
-            {
-              id: 'cable-lateral-raise',
-              name: 'Light Cable Lateral Raise',
-              badge: 'Swap · Low load',
-              cues: [
-                'Use light weight; raise arm to shoulder height with soft elbow.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'b-5',
-          muscle: 'Biceps',
-          sets: 3,
-          reps: '12–15',
-          restSec: 60,
-          tempo: '3s down',
-          variants: [
-            {
-              id: 'cable-biceps-curl',
-              name: 'Cable Biceps Curl (Palms-Up or Rope)',
-              badge: 'Elbow-safe arms',
-              cues: [
-                'Test palms-up EZ attachment vs. rope hammer — use whichever feels 0/10 on your right outer elbow.',
-                'Keep wrists completely straight (no curling wrist back) and lower slowly for 3 seconds.'
-              ]
-            },
-            {
-              id: 'machine-biceps-curl',
-              name: 'Machine Biceps Curl (Light)',
-              badge: 'Swap · Machine',
-              cues: [
-                'Keep weight moderate and grip relaxed — do not squeeze tightly.',
-                'Stop early if right elbow passes 2–3/10.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'b-6',
-          muscle: 'Core',
-          sets: 3,
-          reps: '12–15',
-          restSec: 45,
-          tempo: '2s return',
-          variants: [
-            {
-              id: 'seated-ab-crunch-machine',
-              name: 'Seated Ab Crunch Machine',
-              badge: 'Seated · Belly-friendly',
-              cues: [
-                'Focus on curling your chest toward your hips using your abs.',
-                'Keep grip light on handles so your right elbow stays relaxed.'
-              ]
-            },
-            {
-              id: 'standing-pallof-press',
-              name: 'Standing Cable Pallof Press',
-              badge: 'Swap · Standing cable',
-              cues: [
-                'Press cable straight out from chest and hold 2 seconds per rep.',
-                '12 reps per side.'
-              ]
-            }
-          ]
-        }
-      ],
-      finisher: {
-        id: 'fin-b',
-        name: 'Elliptical or Brisk Flat Walk',
-        swapName: 'Stationary Bike Steady (15 min)',
-        mode: 'steady',
-        totalMin: 15,
-        cues: [
-          'Keep pace brisk enough that talking takes effort (Zone 2 fat-burning pace).',
-          'If using treadmill: keep incline flat or ≤ 3% so your right Achilles is never overstretched.',
-          'Zero jogging or sprinting.'
-        ]
-      }
-    },
-    {
-      id: 'dayC',
-      shortName: 'Day C',
-      title: 'Full Body + Arms Finisher',
-      subtitle: 'Quads · Chest · Back · Hamstrings · Arms Superset · Posture',
-      estimatedMin: '50–55 min',
-      warmup: [
-        {
-          id: 'wu-c-1',
-          name: 'Easy Stationary Bike or Elliptical',
-          prescription: '3–4 min · light pace',
-          note: 'Gentle joint warm-up.'
-        },
-        {
-          id: 'wu-c-2',
-          name: 'Light Leg Extension Isometric Hold',
-          prescription: '2 × 30s · light weight (~60° bend)',
-          note: 'Knee tendon prep.'
-        },
-        {
-          id: 'wu-c-3',
-          name: 'Shoulder Circles + Band Pull-Aparts',
-          prescription: '1–2 min · light',
-          note: 'Open up chest and upper back.'
-        }
-      ],
-      exercises: [
-        {
-          slotId: 'c-1',
-          muscle: 'Quads',
-          sets: 3,
-          reps: '12–15',
-          restSec: 75,
-          tempo: '3s down',
-          variants: [
-            {
-              id: 'leg-extension',
-              name: 'Leg Extension Machine',
-              badge: 'Knee-friendly · Open hip',
-              cues: [
-                'Controlled 3-second lowering, smooth lift.',
-                'Aim to match or gently progress reps before adding weight.'
-              ]
-            },
-            {
-              id: 'wide-box-squat',
-              name: 'Wide-Stance Bodyweight Box Squat',
-              badge: 'Swap · Bodyweight',
-              cues: [
-                'Wide stance, toes out ~30°, sit back smoothly to bench.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'c-2',
           muscle: 'Chest',
           sets: 3,
           reps: '10–12',
@@ -561,7 +291,7 @@ window.GYM_ROUTINE = {
               badge: 'Elbow-safe · Fast setup',
               cues: [
                 'Use neutral grip handles if available.',
-                'Keep shoulder blades back against the pad and control the return.'
+                'Keep shoulder blades back against the pad and control the return for 3 seconds.'
               ]
             },
             {
@@ -575,69 +305,298 @@ window.GYM_ROUTINE = {
           ]
         },
         {
-          slotId: 'c-3',
-          muscle: 'Back',
+          slotId: 'b-3',
+          muscle: 'Lats & Back',
           sets: 3,
-          reps: '12',
+          reps: '10–12',
           restSec: 75,
-          tempo: '3s return',
+          tempo: '3s up',
           variants: [
             {
-              id: 'seated-cable-row-vbar',
-              name: 'Seated Cable Row (Neutral V-Bar)',
-              badge: 'Elbow-safe neutral grip',
+              id: 'lat-pulldown',
+              name: 'Lat Pulldown',
+              badge: 'Neutral or underhand grip',
               cues: [
-                'Sit upright with chest proud; pull handle to lower ribs.',
-                'Relax your grip slightly (hook with fingers) to avoid forearm strain.'
+                'Use neutral parallel handles or shoulder-width palms-up grip to protect right tennis elbow.',
+                'Pull elbows down toward ribs and control the bar back up for 3 seconds.'
               ]
             },
             {
-              id: 'chest-supported-neutral-row',
-              name: 'Chest-Supported Row (Neutral Grip)',
+              id: 'assisted-pullup-neutral',
+              name: 'Assisted Pull-Up (Neutral)',
               badge: 'Swap · Machine',
               cues: [
-                'Chest braced on pad, pull elbows back, 3s slow return.'
+                'Parallel neutral handles with generous assistance; smooth tempo.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'b-4',
+          muscle: 'Core',
+          sets: 3,
+          reps: '16–20 taps',
+          restSec: 60,
+          tempo: 'Controlled',
+          variants: [
+            {
+              id: 'plank-shoulder-taps',
+              name: 'Plank Touching Shoulders',
+              badge: 'Incline bench option',
+              cues: [
+                'Easier & wrist/elbow friendly: place hands on an elevated bench or Smith bar instead of the floor.',
+                'Widen feet for stability and keep hips completely still as you tap opposite shoulders slowly.'
+              ]
+            },
+            {
+              id: 'pallof-press',
+              name: 'Standing Cable Pallof Press',
+              badge: 'Swap · Zero wrist/elbow load',
+              cues: [
+                'Great fallback if hands-down planks irritate your right elbow or wrists.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'b-5',
+          muscle: 'Posterior Chain',
+          sets: 3,
+          reps: '8–10',
+          restSec: 90,
+          tempo: 'Controlled',
+          variants: [
+            {
+              id: 'deadlift',
+              name: 'Deadlift',
+              badge: 'Trap bar or straps for elbow',
+              cues: [
+                'Trap bar (hex bar) is ideal: neutral grip for tennis elbow + extra belly clearance.',
+                'If using a straight bar, use lifting straps if grip irritates your right elbow; keep spine neutral and push the floor away.'
+              ]
+            },
+            {
+              id: 'db-romanian-deadlift',
+              name: 'Dumbbell Romanian Deadlift',
+              badge: 'Swap · Lighter hinge',
+              cues: [
+                'Hold dumbbells at sides (neutral grip), hinge hips back with soft knees, squeeze glutes up.'
+              ]
+            },
+            {
+              id: 'cable-pull-through',
+              name: 'Cable Pull-Through (Rope)',
+              badge: 'Swap · Easy on back & elbow',
+              cues: [
+                'Wide stance facing away from low pulley; hinge hips back and drive glutes forward.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'b-6',
+          muscle: 'Carries & Conditioning',
+          sets: 3,
+          reps: '30–40s',
+          restSec: 60,
+          tempo: 'Steady walk',
+          variants: [
+            {
+              id: 'farmers-walk',
+              name: 'Farmers Walk',
+              badge: 'Watch right elbow grip',
+              cues: [
+                'Tall posture, braced core, smooth flat-footed steps.',
+                'Use lifting straps or drop weight if forearms feel fatigued after deadlifts.'
+              ]
+            },
+            {
+              id: 'suitcase-carry-light',
+              name: 'Light Suitcase Carry (1 Side)',
+              badge: 'Swap · Lighter grip',
+              cues: [
+                'Single lighter dumbbell, walk tall without leaning; switch sides.'
+              ]
+            }
+          ]
+        }
+      ],
+      finisher: {
+        id: 'fin-b',
+        name: 'Elliptical or Brisk Flat Walk (Optional)',
+        swapName: 'Stationary Bike Steady (12 min)',
+        mode: 'steady',
+        totalMin: 12,
+        cues: [
+          'Steady Zone 2 fat-burning pace.',
+          'Keep treadmill flat or ≤ 3% incline to protect your right Achilles.'
+        ]
+      }
+    },
+    {
+      id: 'dayC',
+      shortName: 'Day C',
+      title: 'Squat, Calisthenics, Shoulders, Arms & Carries',
+      subtitle: 'Goblet Squat · Push Ups · Pull Ups · Shoulders · Triceps · Biceps · Farmers Walk',
+      estimatedMin: '55–65 min',
+      warmup: [
+        {
+          id: 'wu-c-1',
+          name: 'Easy Stationary Bike or Elliptical',
+          prescription: '3–4 min · light pace',
+          note: 'Gentle joint warm-up.'
+        },
+        {
+          id: 'wu-c-2',
+          name: 'Light Leg Extension Isometric Hold',
+          prescription: '2 × 30s · light weight (~60° bend)',
+          note: 'Knee tendon prep before goblet squats.'
+        },
+        {
+          id: 'wu-c-3',
+          name: 'Shoulder Circles + Band Pull-Aparts',
+          prescription: '1–2 min · light',
+          note: 'Warm up shoulders and elbows before push ups, pull ups, and arm work.'
+        }
+      ],
+      exercises: [
+        {
+          slotId: 'c-1',
+          muscle: 'Quads & Glutes',
+          sets: 3,
+          reps: '10–12',
+          restSec: 90,
+          tempo: '3s down',
+          variants: [
+            {
+              id: 'goblet-squat',
+              name: 'Goblet Squat',
+              badge: 'Wide stance · Box optional',
+              cues: [
+                'Stand wide with toes out ~30° so knees track outside your belly cleanly.',
+                'Hold a light-to-moderate dumbbell close to chest; lower slowly for 3 seconds (use a bench behind you to control knee depth).'
+              ]
+            },
+            {
+              id: 'leg-extension',
+              name: 'Leg Extension Machine',
+              badge: 'Swap · Knee-friendly',
+              cues: [
+                'Use if right knee feels stiff on squats today; slow 3s lower.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'c-2',
+          muscle: 'Chest & Push',
+          sets: 3,
+          reps: '8–12',
+          restSec: 75,
+          tempo: '3s down',
+          variants: [
+            {
+              id: 'push-ups',
+              name: 'Push Ups (Incline Recommended)',
+              badge: 'Hands on bench / Smith bar',
+              cues: [
+                'Hands on a sturdy bench or Smith machine bar scales body weight smoothly and protects wrists/elbows.',
+                'Keep body in a straight line and elbows at ~45° from torso; lower chest cleanly and press.'
+              ]
+            },
+            {
+              id: 'machine-chest-press',
+              name: 'Machine Chest Press',
+              badge: 'Swap · Machine',
+              cues: [
+                'Neutral grip handles, smooth 3s return.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'c-3',
+          muscle: 'Back & Pull',
+          sets: 3,
+          reps: '6–10',
+          restSec: 90,
+          tempo: '3s down',
+          variants: [
+            {
+              id: 'pull-ups',
+              name: 'Pull Ups (Assisted / Neutral Grip)',
+              badge: 'Assisted machine recommended',
+              cues: [
+                'Use the Assisted Pull-Up machine with neutral parallel handles (much kinder on right tennis elbow than wide overhand).',
+                'Pull chest toward handles and lower smoothly for 3 seconds.'
+              ]
+            },
+            {
+              id: 'lat-pulldown',
+              name: 'Lat Pulldown (Neutral or Underhand)',
+              badge: 'Swap · Cable machine',
+              cues: [
+                'Use if assisted pull-up machine is unavailable or too heavy today.'
               ]
             }
           ]
         },
         {
           slotId: 'c-4',
-          muscle: 'Hamstrings / Glutes',
-          sets: 3,
+          muscle: 'Side Shoulders',
+          sets: 2,
           reps: '12–15',
-          restSec: 75,
-          tempo: '3s return',
+          restSec: 45,
+          tempo: '2s down',
           variants: [
             {
-              id: 'seated-leg-curl',
-              name: 'Seated Leg Curl',
-              badge: 'Knee-friendly',
+              id: 'shoulder-lateral-raises',
+              name: 'Shoulder Lateral Raises',
+              badge: '2 sets · Light weight',
               cues: [
-                'Keep ankle pad above the Achilles tendon.',
-                'Smooth curl in, slow 3s return.'
+                'Light dumbbells, slight bend in elbows, raise arms out to shoulder height.',
+                'Avoid gripping too hard so outer right forearm stays calm.'
               ]
             },
             {
-              id: 'hip-abduction-machine',
-              name: 'Seated Hip Abduction Machine',
-              badge: 'Swap · Glutes/Hips',
+              id: 'cable-lateral-raise',
+              name: 'Cable Lateral Raise',
+              badge: 'Swap · Smooth tension',
               cues: [
-                'Great glute work with zero knee or Achilles stress.'
-              ]
-            },
-            {
-              id: 'cable-pull-through',
-              name: 'Cable Pull-Through (Rope)',
-              badge: 'Swap · Standing hinge',
-              cues: [
-                'Wide stance, hip hinge back, strong glute squeeze at top.'
+                'Low cable, smooth controlled lift to shoulder height.'
               ]
             }
           ]
         },
         {
           slotId: 'c-5',
+          muscle: 'Front Shoulders',
+          sets: 2,
+          reps: '12–15',
+          restSec: 45,
+          tempo: '2s down',
+          variants: [
+            {
+              id: 'shoulder-frontal-raises',
+              name: 'Shoulder Frontal Raises',
+              badge: '2 sets · Thumbs-up grip',
+              cues: [
+                'Use a neutral thumbs-up grip (kinder on tennis elbow than palms-down).',
+                'Lift light dumbbells to eye level without swinging torso.'
+              ]
+            },
+            {
+              id: 'cable-front-raise-rope',
+              name: 'Cable Rope Front Raise',
+              badge: 'Swap · Cable',
+              cues: [
+                'Neutral grip on rope attachment, smooth controlled lift.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'c-6',
           muscle: 'Triceps',
           sets: 2,
           reps: '12–15',
@@ -645,39 +604,120 @@ window.GYM_ROUTINE = {
           tempo: '2–3s up',
           variants: [
             {
-              id: 'cable-rope-pushdown',
-              name: 'Cable Rope Triceps Pushdown',
-              badge: 'Superset w/ Biceps',
+              id: 'triceps-pushdowns',
+              name: 'Triceps Pushdowns',
+              badge: '2 sets · Rope neutral grip',
               cues: [
-                'Light-to-moderate weight, neutral wrists, elbows tucked.',
-                'Alternate directly with Cable Biceps Curl to save time.'
+                'Rope attachment keeps wrists neutral and elbows happy.',
+                'Pin elbows gently to sides; smooth push down and slow return.'
               ]
             },
             {
-              id: 'machine-triceps-extension',
-              name: 'Machine Triceps Extension (Light)',
-              badge: 'Swap · Machine',
+              id: 'vbar-triceps-pushdown',
+              name: 'V-Bar Triceps Pushdown',
+              badge: 'Swap · V-Bar',
               cues: [
-                'Smooth reps, zero snapping into full lock-out.'
+                'Keep wrists straight and moderate load.'
               ]
             }
           ]
         },
         {
-          slotId: 'c-6',
-          muscle: 'Biceps',
+          slotId: 'c-7',
+          muscle: 'Triceps',
+          sets: 2,
+          reps: '12–15',
+          restSec: 60,
+          tempo: '3s return',
+          variants: [
+            {
+              id: 'triceps-extension',
+              name: 'Triceps Extension',
+              badge: '2 sets · Cable / Machine',
+              cues: [
+                'Prefer overhead cable rope extension or triceps extension machine over heavy skullcrushers (much safer for tennis elbow).',
+                'Keep weight light-to-moderate and stop if elbow passes 3/10.'
+              ]
+            },
+            {
+              id: 'machine-triceps-extension',
+              name: 'Machine Triceps Extension',
+              badge: 'Swap · Machine',
+              cues: [
+                'Relaxed grip, controlled 3s return, no snapping at lockout.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'c-8',
+          muscle: 'Biceps (Regular)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 45,
+          tempo: '3s down',
+          variants: [
+            {
+              id: 'biceps-curl-regular',
+              name: 'Biceps Curls — Regular',
+              badge: '2 sets · EZ bar or DB',
+              cues: [
+                'Palms-up dumbbells or EZ-bar/cable (avoid straight bar if outer right elbow complains).',
+                'Keep wrists straight and lower slowly for 3 seconds.'
+              ]
+            },
+            {
+              id: 'cable-biceps-curl',
+              name: 'Cable Biceps Curl',
+              badge: 'Swap · Cable',
+              cues: [
+                'Smooth tension with moderate weight; stop if elbow > 3/10.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'c-9',
+          muscle: 'Biceps (Hammer)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 45,
+          tempo: '3s down',
+          variants: [
+            {
+              id: 'biceps-curl-hammer',
+              name: 'Biceps Curls — Hammer',
+              badge: '2 sets · Neutral grip',
+              cues: [
+                'Thumbs pointing up; keep weight light-to-moderate and monitor outer right elbow.',
+                'Skip or lighten if hammer grip irritates tennis elbow (some elbows prefer palms-up).'
+              ]
+            },
+            {
+              id: 'rope-hammer-curl',
+              name: 'Cable Rope Hammer Curl',
+              badge: 'Swap · Cable rope',
+              cues: [
+                'Smooth tempo, relaxed grip, slow 3s lowering.'
+              ]
+            }
+          ]
+        },
+        {
+          slotId: 'c-10',
+          muscle: 'Biceps (Concentration)',
           sets: 2,
           reps: '12–15',
           restSec: 60,
           tempo: '3s down',
           variants: [
             {
-              id: 'cable-biceps-curl',
-              name: 'Cable Biceps Curl (Palms-Up or Rope)',
-              badge: 'Superset w/ Triceps',
+              id: 'biceps-curl-concentration',
+              name: 'Biceps Curls — Concentration',
+              badge: '2 sets · Strict & light',
               cues: [
-                'Use whichever attachment keeps your right outer elbow completely calm.',
-                'Straight wrists, slow 3s lower.'
+                'Brace upper arm lightly on inner thigh; curl with zero momentum.',
+                'Use light weight (this is sets 5–6 of biceps today — skip if right elbow feels > 2–3/10).'
               ]
             },
             {
@@ -685,35 +725,34 @@ window.GYM_ROUTINE = {
               name: 'Machine Biceps Curl (Light)',
               badge: 'Swap · Machine',
               cues: [
-                'Moderate weight, relaxed grip, controlled tempo.'
+                'Supported arms, relaxed grip, controlled lowering.'
               ]
             }
           ]
         },
         {
-          slotId: 'c-7',
-          muscle: 'Posture / Rear Delts',
-          sets: 2,
-          reps: '15',
-          restSec: 45,
-          tempo: '2s return',
+          slotId: 'c-11',
+          muscle: 'Carries & Conditioning',
+          sets: 3,
+          reps: '30–40s',
+          restSec: 60,
+          tempo: 'Steady walk',
           variants: [
             {
-              id: 'reverse-pec-deck',
-              name: 'Reverse Pec Deck',
-              badge: 'Elbow-safe posture',
+              id: 'farmers-walk',
+              name: 'Farmers Walk',
+              badge: 'Watch elbow after curls',
               cues: [
-                'Use neutral vertical handles with a light open grip (push with back of hands/forearms).',
-                'Great for shoulder health and posture with zero forearm tension.'
+                'After pull-ups and 6 sets of curls, forearms will be tired — use straps or light dumbbells today.',
+                'Stand tall, smooth flat-footed steps.'
               ]
             },
             {
-              id: 'cable-face-pull',
-              name: 'Light Cable Face Pull (Rope)',
-              badge: 'Swap · Cable',
+              id: 'suitcase-carry-light',
+              name: 'Light Suitcase Carry (1 Side)',
+              badge: 'Swap · Lighter grip',
               cues: [
-                'Pull rope toward forehead with thumbs pointing back.',
-                'Keep weight light and controlled.'
+                'Single light dumbbell, walk tall without leaning.'
               ]
             }
           ]
@@ -721,14 +760,13 @@ window.GYM_ROUTINE = {
       ],
       finisher: {
         id: 'fin-c',
-        name: 'Stationary Bike or Elliptical',
-        swapName: 'Bike Intervals (60s/60s × 6)',
+        name: 'Stationary Bike or Elliptical (Optional)',
+        swapName: 'Bike Intervals (60s/60s × 5)',
         mode: 'steady',
-        totalMin: 14,
+        totalMin: 10,
         cues: [
-          'Pick whichever feels best on your legs today (Bike or Elliptical).',
-          'Skip rowing machine until your right tennis elbow is 100% pain-free.',
-          'Steady Zone 2 pace or switch to easy intervals if you feel energized.'
+          'Optional 10-min low-impact cooldown/fat-burn finisher if you still have time and energy.',
+          'Skip rowing until your right tennis elbow is 100% recovered.'
         ]
       }
     }

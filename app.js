@@ -133,10 +133,23 @@
   }
 
   function ensureActiveSession(dayId) {
-    if (state.activeSession && state.activeSession.dayId === dayId) {
-      return state.activeSession;
-    }
     const day = getDay(dayId);
+    if (
+      state.activeSession &&
+      state.activeSession.dayId === dayId &&
+      state.activeSession.routineVersion === (ROUTINE.version || 1)
+    ) {
+      let valid = true;
+      for (const ex of day.exercises) {
+        const saved = state.activeSession.exercises?.[ex.slotId];
+        if (!saved || !ex.variants.some((v) => v.id === saved.variantId)) {
+          valid = false;
+          break;
+        }
+      }
+      if (valid) return state.activeSession;
+    }
+
     const exercises = {};
     for (const ex of day.exercises) {
       const variant = getSelectedVariant(ex);
@@ -158,6 +171,7 @@
 
     state.activeSession = {
       dayId,
+      routineVersion: ROUTINE.version || 1,
       startedAt: null,
       warmupDone: {},
       exercises,
@@ -577,6 +591,10 @@
           }
         }
 
+        const isTimed = /\d+s\b/.test(ex.reps);
+        const repHeader = isTimed ? 'Sec' : 'Reps';
+        const isBodyweight = ['wide-box-squat', 'push-ups', 'pull-ups', 'plank-shoulder-taps'].includes(variant.id);
+
         return `
           <article class="exercise-card${allDone ? ' all-done' : ''}" data-slot="${ex.slotId}">
             <div class="ex-top">
@@ -632,7 +650,7 @@
                 <span>Set</span>
                 <span>Weight (${unit})</span>
                 <span></span>
-                <span>Reps</span>
+                <span>${repHeader}</span>
                 <span>Done</span>
               </div>
               ${exState.sets
@@ -644,7 +662,7 @@
                       type="text"
                       inputmode="decimal"
                       class="set-input"
-                      placeholder="${variant.id === 'wide-box-squat' ? 'BW' : unit}"
+                      placeholder="${isBodyweight ? 'BW' : unit}"
                       value="${escapeHtml(set.weight)}"
                       data-field="weight"
                       data-slot="${ex.slotId}"
@@ -661,7 +679,7 @@
                       data-field="reps"
                       data-slot="${ex.slotId}"
                       data-set="${sIdx}"
-                      aria-label="${escapeHtml(variant.name)} set ${sIdx + 1} reps"
+                      aria-label="${escapeHtml(variant.name)} set ${sIdx + 1} ${repHeader.toLowerCase()}"
                     />
                     <button
                       type="button"
