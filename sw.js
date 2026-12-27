@@ -1,10 +1,10 @@
-const CACHE_NAME = 'gym-routine-v2';
+const CACHE_NAME = 'gym-routine-v3';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './data.js',
-  './app.js',
+  './styles.css?v=3',
+  './data.js?v=3',
+  './app.js?v=3',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -31,32 +31,22 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first when online (so updates show up immediately),
+// instant cache fallback when offline in the gym.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) {
-        // Refresh cache in background when online
-        fetch(event.request)
-          .then((response) => {
-            if (response && response.status === 200 && response.type === 'basic') {
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response));
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
-
-      return fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+    fetch(event.request, { cache: 'no-cache' })
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request).then((cached) => cached || caches.match('./index.html'))
+      )
   );
 });
