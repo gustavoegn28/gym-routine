@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="description" content="3-day full-body fat-loss and tendon-safe gym routine tracker." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gym Routine" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>3-Day Gym Routine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="app-title">Gym Routine</h1>
+        <span id="sessionClock" class="session-clock hidden" aria-live="off">00:00</span>
+      </div>
+      <div class="header-right">
+        <div id="weeklyPill" class="weekly-pill" title="Workouts completed this week">
+          <span class="weekly-dots" id="weeklyDots"></span>
+          <span id="weeklyText">0/3 wk</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="mainContent" class="main-content">
+      <!-- WORKOUT TAB -->
+      <section id="tab-workout" class="tab-view active" aria-label="Workout">
+        <div id="tendonBanner" class="tendon-banner hidden"></div>
+
+        <!-- Day Picker -->
+        <div class="day-picker" id="dayPicker" role="tablist" aria-label="Select workout day"></div>
+
+        <!-- Day Summary Card -->
+        <div id="daySummaryCard" class="summary-card"></div>
+
+        <!-- Warm-up Section -->
+        <div id="warmupSection" class="card section-card"></div>
+
+        <!-- Strength Exercises -->
+        <div class="section-header-row">
+          <h2 class="section-label">Strength Circuit</h2>
+          <span class="section-hint">3s slow lower · RPE 7</span>
+        </div>
+        <div id="exercisesList" class="exercises-list"></div>
+
+        <!-- Conditioning Finisher -->
+        <div class="section-header-row">
+          <h2 class="section-label">Conditioning Finisher</h2>
+          <span class="section-hint">Low impact</span>
+        </div>
+        <div id="finisherCard" class="card finisher-card"></div>
+
+        <!-- Finish Workout CTA -->
+        <div class="finish-bar">
+          <button id="finishWorkoutBtn" class="btn btn-primary btn-block btn-lg" type="button">
+            Finish Workout
+          </button>
+          <button id="discardSessionBtn" class="btn btn-ghost btn-sm hidden" type="button">
+            Reset Today's Progress
+          </button>
+        </div>
+      </section>
+
+      <!-- HISTORY TAB -->
+      <section id="tab-history" class="tab-view" aria-label="Workout History">
+        <div id="historyStats" class="stats-grid"></div>
+        <div class="section-header-row">
+          <h2 class="section-label">Completed Sessions</h2>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- GUIDE TAB -->
+      <section id="tab-guide" class="tab-view" aria-label="Tendon and Training Guide">
+        <div class="card guide-card">
+          <h2 class="card-title">Tendon Traffic-Light Rule</h2>
+          <p class="muted">Use this rule for your right elbow, right knee, and right Achilles during and 24 hours after every session:</p>
+          <div class="traffic-list">
+            <div class="traffic-item traffic-green">
+              <span class="traffic-badge">0–3 / 10</span>
+              <div>
+                <strong>Safe zone</strong>
+                <p>Mild discomfort that settles back to baseline within 24h is OK. Keep going as planned.</p>
+              </div>
+            </div>
+            <div class="traffic-item traffic-amber">
+              <span class="traffic-badge">4–5 / 10</span>
+              <div>
+                <strong>Caution — adjust</strong>
+                <p>Reduce weight by 10–20%, shorten range of motion, or swap to an alternative exercise.</p>
+              </div>
+            </div>
+            <div class="traffic-item traffic-red">
+              <span class="traffic-badge">6–10 / 10</span>
+              <div>
+                <strong>Stop that movement</strong>
+                <p>Skip the exercise for today, rest the tendon, and check with your physio before reloading it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card guide-card">
+          <h2 class="card-title">Your Joint Guardrails</h2>
+          <ul class="guide-list">
+            <li><strong>Right Tennis Elbow:</strong> Prefer neutral (palms facing) or palms-up grips. Keep wrists straight and use a relaxed grip — never death-grip handles. Skip rowing until pain-free.</li>
+            <li><strong>Right Knee:</strong> Always do the 2×30s light Leg Extension isometric hold in warm-up. Lower weights slowly for 3 seconds. No jumping or deep heavy squats early on.</li>
+            <li><strong>Right Achilles:</strong> No calf raises, no running/jogging, and keep treadmill incline ≤ 3%. Bike and elliptical are your safest cardio choices.</li>
+          </ul>
+        </div>
+
+        <div class="card guide-card">
+          <h2 class="card-title">How to Progress Safely</h2>
+          <ul class="guide-list">
+            <li><strong>Weeks 1–2:</strong> Focus on smooth 3-second lowering and finishing each set with 2–3 reps still in the tank (RPE 7).</li>
+            <li><strong>When to add weight:</strong> Once you hit the top of the rep range on all sets cleanly AND next-day tendon pain stays ≤ 2/10, add 2.5 kg (or 1 machine pin).</li>
+            <li><strong>Missed a day?</strong> Just pick up the next letter in rotation (A → B → C) on your next visit.</li>
+          </ul>
+        </div>
+
+        <div class="card guide-card">
+          <h2 class="card-title">Install on Your Phone</h2>
+          <ul class="guide-list">
+            <li><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon (square with arrow) → scroll down → <strong>Add to Home Screen</strong>.</li>
+            <li><strong>Android (Chrome):</strong> Tap the <strong>⋮</strong> menu → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+            <li>Works 100% offline once opened the first time.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="tab-settings" class="tab-view" aria-label="Settings">
+        <div class="card settings-card">
+          <h2 class="card-title">Workout Preferences</h2>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">Weight Unit</div>
+              <div class="setting-desc">Displayed for all sets</div>
+            </div>
+            <div class="segmented" id="unitToggle">
+              <button type="button" data-unit="kg">kg</button>
+              <button type="button" data-unit="lb">lb</button>
+            </div>
+          </div>
+
+          <div class="setting-row setting-row-col">
+            <div>
+              <div class="setting-name">Default Rest Timer</div>
+              <div class="setting-desc">Used when checking off a set</div>
+            </div>
+            <div class="chip-row" id="restPresets">
+              <button type="button" class="chip" data-sec="45">45s</button>
+              <button type="button" class="chip" data-sec="60">60s</button>
+              <button type="button" class="chip" data-sec="75">75s</button>
+              <button type="button" class="chip" data-sec="90">90s</button>
+              <button type="button" class="chip" data-sec="120">2m</button>
+            </div>
+          </div>
+
+          <label class="setting-row toggle-row">
+            <div>
+              <div class="setting-name">Auto-start Rest Timer</div>
+              <div class="setting-desc">Start countdown right when you check a set</div>
+            </div>
+            <input type="checkbox" id="autoStartRestToggle" class="switch" />
+          </label>
+
+          <label class="setting-row toggle-row">
+            <div>
+              <div class="setting-name">Timer Sound Alert</div>
+              <div class="setting-desc">Gentle beep when rest or interval ends</div>
+            </div>
+            <input type="checkbox" id="soundToggle" class="switch" />
+          </label>
+
+          <label class="setting-row toggle-row">
+            <div>
+              <div class="setting-name">Vibration Alert</div>
+              <div class="setting-desc">Vibrate when supported by phone</div>
+            </div>
+            <input type="checkbox" id="vibrateToggle" class="switch" />
+          </label>
+
+          <div class="setting-actions-inline">
+            <button type="button" id="testBeepBtn" class="btn btn-secondary btn-sm">Test Timer Alert</button>
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <h2 class="card-title">Backup & Data</h2>
+          <p class="muted">All logs are stored privately on this device. Export a backup before switching phones.</p>
+          <div class="backup-actions">
+            <button type="button" id="exportDataBtn" class="btn btn-secondary">Export JSON Backup</button>
+            <label class="btn btn-secondary file-btn">
+              Import Backup
+              <input type="file" id="importDataInput" accept="application/json" hidden />
+            </label>
+          </div>
+          <div class="danger-zone">
+            <button type="button" id="clearAllDataBtn" class="btn btn-danger-outline btn-sm">Clear All Saved History</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Rest Timer Bar -->
+    <div id="restTimerBar" class="rest-timer-bar hidden" role="status" aria-live="polite">
+      <div class="rest-progress-track">
+        <div id="restProgressFill" class="rest-progress-fill"></div>
+      </div>
+      <div class="rest-bar-inner">
+        <div class="rest-info">
+          <span class="rest-label" id="restLabel">Rest</span>
+          <span class="rest-time" id="restTimeDisplay">01:15</span>
+        </div>
+        <div class="rest-controls">
+          <button type="button" class="btn-icon-pill" id="restMinusBtn" aria-label="Subtract 15 seconds">-15s</button>
+          <button type="button" class="btn-icon-pill" id="restPlusBtn" aria-label="Add 15 seconds">+15s</button>
+          <button type="button" class="btn-icon-pill btn-icon-accent" id="restSkipBtn" aria-label="Skip rest">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button type="button" class="nav-btn active" data-tab="workout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5h-2a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h2m0-11h2v11h-2m0-11v11m11-11h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-2m0-11h-2v11h2m0-11v11M8.5 12h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Workout</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>History</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zm0-13v4m0 4h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Guide</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.4-2.1a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V20a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H4a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V4a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H20a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Finish Workout & Tendon Check Modal -->
+  <div id="finishModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="finishModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="finishModalTitle">Finish Workout</h2>
+        <button type="button" class="icon-close" id="closeFinishModalBtn" aria-label="Close">×</button>
+      </div>
+      <div id="finishSummaryStats" class="finish-summary-stats"></div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Tendon Check-In (0 = No Pain, 10 = Severe)</div>
+        <p class="muted small">Goal: stay at <strong>0–3</strong>. Anything 4+ triggers a reminder next session.</p>
+        <div id="painCheckContainer" class="pain-check-container"></div>
+      </div>
+
+      <div class="modal-section">
+        <label for="sessionNotesInput" class="modal-section-title">Notes (optional)</label>
+        <textarea id="sessionNotesInput" class="text-area" rows="2" placeholder="e.g. Seat height 4 on Leg Extension, felt strong..."></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="confirmSaveWorkoutBtn" class="btn btn-primary btn-block btn-lg">
+          Save Workout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

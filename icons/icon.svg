@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131D2E"/>
+      <stop offset="100%" stop-color="#090D15"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="url(#accent)">
+    <!-- Dumbbell bar -->
+    <rect x="148" y="238" width="216" height="36" rx="18"/>
+    <!-- Left plates -->
+    <rect x="116" y="166" width="42" height="180" rx="18"/>
+    <rect x="68" y="198" width="36" height="116" rx="16"/>
+    <!-- Right plates -->
+    <rect x="354" y="166" width="42" height="180" rx="18"/>
+    <rect x="408" y="198" width="36" height="116" rx="16"/>
+  </g>
+  <!-- Subtle checkmark pulse badge -->
+  <circle cx="386" cy="126" r="46" fill="#0B0F17" stroke="#22C55E" stroke-width="10"/>
+  <path d="M366 126l14 14 28-28" fill="none" stroke="#22C55E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
