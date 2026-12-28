@@ -1,10 +1,10 @@
-const CACHE_NAME = 'gym-routine-v4';
+const CACHE_NAME = 'gym-routine-v5';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=4',
-  './data.js?v=4',
-  './app.js?v=4',
+  './styles.css?v=5',
+  './data.js?v=5',
+  './app.js?v=5',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',

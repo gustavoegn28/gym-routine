@@ -1,8 +1,7 @@
-// 3-Day Gym Routine: Monday A, Wednesday B, Friday C
-// Warm up for 5 minutes before each session. "Each" means per hand.
+// 3-Day Gym Routine: Day 1, Day 2, Day 3
 
 window.GYM_ROUTINE = {
-  version: 3,
+  version: 4,
   weeklyGoal: 3,
   programName: '3-Day Gym Routine',
   tendonZones: [
@@ -13,209 +12,218 @@ window.GYM_ROUTINE = {
   days: [
     {
       id: 'dayA',
-      shortName: 'Day A',
-      title: 'Monday · Squat + Push',
-      subtitle: 'Goblet Squat · Chest Press · Row · Leg Curl · Arms Superset · Farmer Walk',
+      shortName: 'Day 1',
+      title: 'Full Body 1',
+      subtitle: 'Goblet Squat · Chest Press · Row · Shoulder Press · Arms · Plank',
       estimatedMin: '50 min',
       warmup: [
         {
-          id: 'wu-a-1',
+          id: 'wu-1-1',
           name: 'Walk or Cycle Easily',
           prescription: '3 min · easy pace',
           note: 'Walking to the gym counts.'
         },
         {
-          id: 'wu-a-2',
-          name: '10 Hip Hinges + 8 Sit-to-Stands',
-          prescription: 'No weight · from a bench',
-          note: 'Warm up hips and knees smoothly.'
-        },
-        {
-          id: 'wu-a-3',
-          name: '10 Arm Circles Each Way + 1–2 Light Warm-Up Sets',
+          id: 'wu-1-2',
+          name: 'Dynamic Mobility + 1–2 Light Sets',
           prescription: '2 min · first exercise light',
-          note: 'Prep shoulders and elbows before starting.'
+          note: 'Warm up joints before working sets.'
         }
       ],
       exercises: [
         {
-          slotId: 'a-1',
+          slotId: 'd1-1',
           muscle: 'Quads & Glutes',
           sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          tempo: 'Start 20 kg',
-          startPlaceholder: '20',
+          reps: '10',
+          restSec: 90,
+          tempo: '30 kg DB',
+          defaultWeight: '30',
+          defaultReps: '10',
+          startPlaceholder: '30',
           variants: [
             {
               id: 'goblet-squat',
               name: 'Goblet Squat',
-              badge: 'Start: 20 kg · Rest 2 min',
+              badge: '30 kg DB',
               cues: [
-                'Hold the dumbbell at your chest, feet a bit wider than your shoulders.',
-                'Lower for 3 seconds, only as deep as your knee is comfortable.',
-                'Exhale as you stand up. If your knee hurts, do not go as low, or squat to a bench.'
+                'Hold one 30 kg dumbbell at chest height, feet slightly wider than shoulders.',
+                'Lower under control and exhale as you stand up.'
               ]
             },
             {
               id: 'goblet-squat-bench',
               name: 'Goblet Squat to a Bench',
-              badge: 'Swap · Knee-friendly',
-              cues: [
-                'Sit back slowly (3s) to a bench, tap lightly, stand tall.'
-              ]
-            },
-            {
-              id: 'bodyweight-box-squat',
-              name: 'Bodyweight Squat to High Bench',
-              badge: 'Swap · Bodyweight',
-              cues: [
-                'Wide stance, toes out slightly, controlled 3-second lower.'
-              ]
+              badge: 'Swap · Bench target',
+              cues: ['Tap the bench lightly with control, then stand tall.']
             }
           ]
         },
         {
-          slotId: 'a-2',
+          slotId: 'd1-2',
           muscle: 'Chest',
           sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          tempo: 'Start 45 kg',
-          startPlaceholder: '45',
+          reps: '10',
+          restSec: 90,
+          tempo: '90 kg',
+          defaultWeight: '90',
+          defaultReps: '10',
+          startPlaceholder: '90',
           variants: [
             {
               id: 'machine-chest-press',
               name: 'Machine Chest Press',
-              badge: 'Start: 45 kg · Rest 2 min',
+              badge: '90 kg',
               cues: [
-                'Set the seat so the handles are at mid-chest.',
-                'Keep shoulder blades back against the pad.',
-                'Exhale as you push; control the return.'
+                'Handles aligned with mid-chest, shoulder blades back on the pad.',
+                'Exhale as you press; control the return.'
               ]
             },
             {
               id: 'db-bench-press',
               name: 'Dumbbell Bench Press',
               badge: 'Swap · Dumbbells',
-              cues: [
-                'Use a neutral grip if easier on your elbow; lower smoothly.'
-              ]
+              cues: ['Controlled lowering, wrists straight.']
             }
           ]
         },
         {
-          slotId: 'a-3',
+          slotId: 'd1-3',
           muscle: 'Back',
           sets: 3,
-          reps: '8–12',
+          reps: '10',
           restSec: 90,
-          tempo: 'Start 45 kg',
-          startPlaceholder: '45',
+          tempo: '70 kg',
+          defaultWeight: '70',
+          defaultReps: '10',
+          startPlaceholder: '70',
           variants: [
             {
-              id: 'chest-supported-row',
-              name: 'Chest-Supported Row',
-              badge: 'Start: 45 kg · Rest 90s',
+              id: 'machine-chest-supported-row',
+              name: 'Machine Chest-Supported Row',
+              badge: '70 kg',
               cues: [
-                'Keep your chest on the pad and pull your elbows back, not your hands.',
-                'Pause for 1 second, then return slowly.',
-                'Use a neutral grip (palms facing each other) or straps if your elbow hurts.'
+                'Keep chest against the pad and pull elbows back.',
+                'Pause briefly at the back and return slowly.'
               ]
             },
             {
-              id: 'incline-bench-db-row',
-              name: 'Incline Bench Dumbbell Row',
+              id: 'seated-cable-row',
+              name: 'Cable Row',
+              badge: 'Swap · Cable',
+              cues: ['Sit tall, neutral grip, pull to lower ribs.']
+            }
+          ]
+        },
+        {
+          slotId: 'd1-4',
+          muscle: 'Shoulders',
+          sets: 3,
+          reps: '10',
+          restSec: 90,
+          tempo: '20 kg',
+          defaultWeight: '20',
+          defaultReps: '10',
+          startPlaceholder: '20',
+          variants: [
+            {
+              id: 'shoulder-press',
+              name: 'Shoulder Press',
+              badge: '20 kg',
+              cues: [
+                'Keep ribs down and elbows slightly forward.',
+                'Press smoothly overhead and lower under control.'
+              ]
+            },
+            {
+              id: 'db-shoulder-press',
+              name: 'Seated DB Shoulder Press',
               badge: 'Swap · Dumbbells',
-              cues: [
-                'Chest supported on an incline bench, neutral grip, pull elbows toward hips.'
-              ]
+              cues: ['Back supported on bench, neutral grip optional.']
             }
           ]
         },
         {
-          slotId: 'a-4',
-          muscle: 'Hamstrings',
+          slotId: 'd1-5',
+          muscle: 'Biceps',
           sets: 3,
-          reps: '10–15',
-          restSec: 90,
-          tempo: 'Start 50 kg',
-          startPlaceholder: '50',
+          reps: '10',
+          restSec: 60,
+          tempo: '15 kg',
+          defaultWeight: '15',
+          defaultReps: '10',
+          startPlaceholder: '15',
           variants: [
             {
-              id: 'seated-leg-curl',
-              name: 'Seated Leg Curl',
-              badge: 'Start: 50 kg · Rest 90s',
+              id: 'hammer-curl',
+              name: 'Hammer Curl',
+              badge: '15 kg',
               cues: [
-                'Line up your knee with the machine pivot.',
-                'Curl, pause for 1 second, and return slowly for 3 seconds.'
+                'Palms facing each other, elbows still at your sides.',
+                'Control the lowering phase.'
               ]
             },
             {
-              id: 'lying-leg-curl',
-              name: 'Lying Leg Curl',
-              badge: 'Swap · Machine',
-              cues: [
-                'Keep hips pressed down on the pad; slow 3-second return.'
-              ]
+              id: 'rope-cable-curl',
+              name: 'Rope Cable Curl',
+              badge: 'Swap · Cable',
+              cues: ['Neutral rope grip, smooth tempo.']
             }
           ]
         },
         {
-          slotId: 'a-5',
-          muscle: 'Arms Superset',
+          slotId: 'd1-6',
+          muscle: 'Triceps',
           sets: 3,
-          reps: '10–15',
-          restSec: 90,
-          tempo: 'Start 8 each / 17.5 kg',
-          startPlaceholder: '8 / 17.5',
+          reps: '10',
+          restSec: 60,
+          tempo: '35 kg',
+          defaultWeight: '35',
+          defaultReps: '10',
+          startPlaceholder: '35',
           variants: [
             {
-              id: 'hammer-curl-triceps-pushdown',
-              name: 'Hammer Curl + Triceps Rope Pushdown',
-              badge: 'Start: 8 kg each / 17.5 kg · Rest 90s',
+              id: 'triceps-pushdown',
+              name: 'Triceps Pushdown',
+              badge: '35 kg',
               cues: [
-                'Hammer curl (8 kg per hand): palms facing each other, elbows still at sides, lower for 3s. Go lighter if outside of elbow hurts.',
-                'Triceps rope pushdown (17.5 kg): elbows at sides, straighten arms fully, return slowly.',
-                'Do one set of curls followed immediately by pushdowns, then rest 90s.'
+                'Keep elbows pinned lightly to your sides.',
+                'Straighten arms smoothly and return under control.'
               ]
             },
             {
-              id: 'rope-curl-straight-pushdown',
-              name: 'Rope Cable Curl + Straight-Bar Pushdown',
-              badge: 'Swap · Cable station',
-              cues: [
-                'Both exercises on the same cable tower; smooth 3s lowering.'
-              ]
+              id: 'triceps-extension',
+              name: 'Triceps Extension',
+              badge: 'Swap · Overhead/Machine',
+              cues: ['Smooth extension without snapping lockout.']
             }
           ]
         },
         {
-          slotId: 'a-6',
-          muscle: 'Carries & Core',
+          slotId: 'd1-7',
+          muscle: 'Core',
           sets: 3,
-          reps: '20–40 m',
-          restSec: 90,
-          tempo: 'Start 16 kg each',
-          startPlaceholder: '16',
+          reps: '45 s',
+          restSec: 60,
+          tempo: '45 sec hold',
+          defaultWeight: '',
+          defaultReps: '45',
+          startPlaceholder: 'BW',
           variants: [
             {
-              id: 'farmer-walk',
-              name: 'Farmer Walk',
-              badge: 'Start: 16 kg each · Rest 90s',
+              id: 'plank',
+              name: 'Plank',
+              badge: 'Bodyweight · 45s',
               cues: [
-                '16 kg per hand. Stand tall, shoulders back, short controlled steps.',
-                'Keep breathing the whole time.',
-                'Grip work loads your elbow — shorten distance or use straps if pain goes above 3/10.'
+                'Elbows under shoulders, squeeze glutes and brace abs.',
+                'Breathe steadily — never hold your breath.'
               ]
             },
             {
-              id: 'farmer-walk-straps',
-              name: 'Farmer Walk with Straps',
-              badge: 'Swap · Elbow-friendly',
-              cues: [
-                'Use lifting straps to take grip strain off your forearm.'
-              ]
+              id: 'plank-hands-bench',
+              name: 'Plank on Bench',
+              badge: 'Swap · Incline',
+              cues: ['Hands on a sturdy bench, body in a straight line.']
             }
           ]
         }
@@ -223,207 +231,218 @@ window.GYM_ROUTINE = {
     },
     {
       id: 'dayB',
-      shortName: 'Day B',
-      title: 'Wednesday · Hinge + Back',
-      subtitle: 'DB RDL · Lat Pulldown · Peck Deck · DB Shoulder Press · Face Pull · Plank / Swings',
+      shortName: 'Day 2',
+      title: 'Full Body 2',
+      subtitle: 'Leg Curl · Pec Deck · Lat Pulldown · Lateral Raises · Arms · Leg Raises',
       estimatedMin: '50 min',
       warmup: [
         {
-          id: 'wu-b-1',
+          id: 'wu-2-1',
           name: 'Walk or Cycle Easily',
           prescription: '3 min · easy pace',
           note: 'Walking to the gym counts.'
         },
         {
-          id: 'wu-b-2',
-          name: '10 Hip Hinges + 8 Sit-to-Stands',
-          prescription: 'No weight · from a bench',
-          note: 'Groove your hip hinge before RDLs.'
-        },
-        {
-          id: 'wu-b-3',
-          name: '10 Arm Circles Each Way + 1–2 Light Warm-Up Sets',
+          id: 'wu-2-2',
+          name: 'Dynamic Mobility + 1–2 Light Sets',
           prescription: '2 min · first exercise light',
-          note: 'Warm up back and shoulders.'
+          note: 'Warm up joints before working sets.'
         }
       ],
       exercises: [
         {
-          slotId: 'b-1',
-          muscle: 'Hamstrings & Glutes',
+          slotId: 'd2-1',
+          muscle: 'Hamstrings',
           sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          tempo: 'Start 16 kg each',
-          startPlaceholder: '16',
+          reps: '10',
+          restSec: 90,
+          tempo: '80 kg',
+          defaultWeight: '80',
+          defaultReps: '10',
+          startPlaceholder: '80',
           variants: [
             {
-              id: 'db-romanian-deadlift',
-              name: 'DB Romanian Deadlift',
-              badge: 'Start: 16 kg each · Rest 2 min',
+              id: 'leg-curl',
+              name: 'Leg Curl',
+              badge: '80 kg',
               cues: [
-                '16 kg per hand. Knees slightly bent, push your hips back.',
-                'Keep the dumbbells close to your legs and your back flat.',
-                'Stop when you feel your hamstrings stretch; exhale as you stand.'
+                'Align knees with the machine pivot and keep pad above the Achilles.',
+                'Curl smoothly and return under control.'
               ]
             },
             {
-              id: 'cable-pull-through',
-              name: 'Cable Pull-Through',
-              badge: 'Swap · Cable hinge',
-              cues: [
-                'Wide stance facing away from low pulley; hinge hips back and squeeze glutes up.'
-              ]
+              id: 'lying-leg-curl',
+              name: 'Lying Leg Curl',
+              badge: 'Swap · Lying',
+              cues: ['Keep hips pressed onto the pad throughout.']
             }
           ]
         },
         {
-          slotId: 'b-2',
-          muscle: 'Back',
-          sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          tempo: 'Start 40 kg',
-          startPlaceholder: '40',
-          variants: [
-            {
-              id: 'lat-pulldown',
-              name: 'Lat Pulldown',
-              badge: 'Start: 40 kg · Rest 2 min',
-              cues: [
-                'Pull to your upper chest and bring your elbows down toward your pockets.',
-                'Return slowly. A neutral grip is usually easier on the elbow.'
-              ]
-            },
-            {
-              id: 'assisted-pullup-machine',
-              name: 'Assisted Pull-Up Machine',
-              badge: 'Swap · Machine',
-              cues: [
-                'Use parallel neutral handles and controlled lowering.'
-              ]
-            }
-          ]
-        },
-        {
-          slotId: 'b-3',
+          slotId: 'd2-2',
           muscle: 'Chest',
           sets: 3,
-          reps: '10–15',
+          reps: '10',
           restSec: 90,
-          tempo: 'Start 45 kg',
-          startPlaceholder: '45',
+          tempo: '80 kg',
+          defaultWeight: '80',
+          defaultReps: '10',
+          startPlaceholder: '80',
           variants: [
             {
-              id: 'peck-deck',
-              name: 'Peck Deck',
-              badge: 'Start: 45 kg · Rest 90s',
+              id: 'pec-deck',
+              name: 'Pec Deck',
+              badge: '80 kg',
               cues: [
-                'Handles at chest height, elbows slightly bent.',
-                'Squeeze for 1 second, open slowly without overstretching.'
+                'Handles at chest height, slight bend in elbows.',
+                'Squeeze in front and open slowly without overstretching.'
               ]
             },
             {
               id: 'cable-fly',
               name: 'Cable Fly',
               badge: 'Swap · Cable',
-              cues: [
-                'Slight bend in elbows, controlled squeeze in front of chest.'
-              ]
+              cues: ['Controlled arc with slight elbow bend.']
             }
           ]
         },
         {
-          slotId: 'b-4',
+          slotId: 'd2-3',
+          muscle: 'Back',
+          sets: 3,
+          reps: '10',
+          restSec: 90,
+          tempo: '60 kg',
+          defaultWeight: '60',
+          defaultReps: '10',
+          startPlaceholder: '60',
+          variants: [
+            {
+              id: 'lat-pulldown',
+              name: 'Lat Pulldown',
+              badge: '60 kg',
+              cues: [
+                'Pull to upper chest and drive elbows down toward your pockets.',
+                'Control the bar back up.'
+              ]
+            },
+            {
+              id: 'assisted-pullup-machine',
+              name: 'Assisted Pull-Up Machine',
+              badge: 'Swap · Machine',
+              cues: ['Neutral handles, smooth controlled reps.']
+            }
+          ]
+        },
+        {
+          slotId: 'd2-4',
           muscle: 'Shoulders',
           sets: 3,
-          reps: '8–12',
-          restSec: 90,
-          tempo: 'Start 10 kg each',
+          reps: '10',
+          restSec: 60,
+          tempo: '10 kg',
+          defaultWeight: '10',
+          defaultReps: '10',
           startPlaceholder: '10',
           variants: [
             {
-              id: 'db-shoulder-press',
-              name: 'Seated DB Shoulder Press',
-              badge: 'Start: 10 kg each · Rest 90s',
+              id: 'lateral-raises',
+              name: 'Lateral Raises',
+              badge: '10 kg',
               cues: [
-                '10 kg per hand. Use a bench with back support.',
-                'Keep elbows slightly in front of your body; exhale as you push.'
+                'Slight bend in elbows; raise arms out to shoulder height.',
+                'Lower slowly without swinging.'
               ]
             },
             {
-              id: 'machine-shoulder-press',
-              name: 'Machine Shoulder Press',
-              badge: 'Swap · Machine',
-              cues: [
-                'Use neutral grip handles if available; keep ribs down.'
-              ]
+              id: 'cable-lateral-raise',
+              name: 'Cable Lateral Raise',
+              badge: 'Swap · Cable',
+              cues: ['Low pulley, smooth lift to shoulder height.']
             }
           ]
         },
         {
-          slotId: 'b-5',
-          muscle: 'Rear Shoulders & Upper Back',
+          slotId: 'd2-5',
+          muscle: 'Biceps',
           sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          tempo: 'Start 17.5 kg',
-          startPlaceholder: '17.5',
+          reps: '10',
+          restSec: 60,
+          tempo: '15 kg',
+          defaultWeight: '15',
+          defaultReps: '10',
+          startPlaceholder: '15',
           variants: [
             {
-              id: 'face-pull',
-              name: 'Face Pull',
-              badge: 'Start: 17.5 kg · Rest 90s',
+              id: 'biceps-curl',
+              name: 'Biceps Curl',
+              badge: '15 kg',
               cues: [
-                'Rope at face height; pull toward your forehead with elbows wide.',
-                'Go light and controlled.'
+                'Keep elbows still at your sides and wrists straight.',
+                'Lower slowly under control.'
               ]
             },
             {
-              id: 'reverse-peck-deck',
-              name: 'Reverse Peck Deck',
-              badge: 'Swap · Machine',
-              cues: [
-                'Neutral handles, relaxed grip, squeeze upper back.'
-              ]
+              id: 'cable-biceps-curl',
+              name: 'Cable Biceps Curl',
+              badge: 'Swap · Cable',
+              cues: ['Smooth tension, zero torso swing.']
             }
           ]
         },
         {
-          slotId: 'b-6',
-          muscle: 'Core / Week 5+ Swings',
+          slotId: 'd2-6',
+          muscle: 'Triceps',
           sets: 3,
-          reps: '20–40 s',
+          reps: '10',
           restSec: 60,
-          tempo: 'Bodyweight · Rest 60s',
+          tempo: '25 kg',
+          defaultWeight: '25',
+          defaultReps: '10',
+          startPlaceholder: '25',
+          variants: [
+            {
+              id: 'triceps-extension',
+              name: 'Triceps Extension',
+              badge: '25 kg',
+              cues: [
+                'Keep elbows steady and extend arms smoothly.',
+                'Control the return without rushing.'
+              ]
+            },
+            {
+              id: 'triceps-pushdown',
+              name: 'Triceps Pushdown',
+              badge: 'Swap · Cable pushdown',
+              cues: ['Elbows tucked at sides, neutral grip.']
+            }
+          ]
+        },
+        {
+          slotId: 'd2-7',
+          muscle: 'Core',
+          sets: 3,
+          reps: '15',
+          restSec: 60,
+          tempo: 'No weight',
+          defaultWeight: '',
+          defaultReps: '15',
           startPlaceholder: 'BW',
           variants: [
             {
-              id: 'plank',
-              name: 'Plank',
-              badge: 'Rest 60s · Swap to Swings wk 5+',
+              id: 'leg-raises',
+              name: 'Leg Raises',
+              badge: 'No weight · 15 reps',
               cues: [
-                'Elbows under shoulders, squeeze glutes, breathe normally — never hold your breath.',
-                'From week 5: if pain stayed ≤ 3/10 for 2 weeks, tap Swap for Dumbbell Swings (4 × 8–12 at 14 kg, rest 90s).'
+                'Captain chair or lying leg raises — brace abs and avoid arching lower back.',
+                'Lower legs slowly under control.'
               ]
             },
             {
-              id: 'db-swing',
-              name: 'Dumbbell Swings (Week 5+ · 4×8–12)',
-              badge: 'Start: 14 kg · Rest 90s',
-              cues: [
-                'Use from week 5 only if pain stayed ≤ 3/10 for 2 weeks. Tap "+ Add Set" for the 4th set (4 × 8–12, rest 90s).',
-                'Hold one 14 kg dumbbell vertically by the top end with both hands; snap hips forward, stop at chest height.',
-                'Learn with a 12 kg kettlebell first; check that the dumbbell head is tight.'
-              ]
-            },
-            {
-              id: 'plank-hands-bench',
-              name: 'Plank with Hands on a Bench',
-              badge: 'Swap · Incline',
-              cues: [
-                'Hands on a sturdy bench, glutes tight, breathe steadily.'
-              ]
+              id: 'knee-raises',
+              name: 'Bent-Knee Raises',
+              badge: 'Swap · Easier variation',
+              cues: ['Tuck knees toward chest with slow lowering.']
             }
           ]
         }
@@ -431,208 +450,218 @@ window.GYM_ROUTINE = {
     },
     {
       id: 'dayC',
-      shortName: 'Day C',
-      title: 'Friday · Hip Thrust + Bench',
-      subtitle: 'Hip Thrust · Bench Press · Cable Row · Leg Ext · Arms Superset · Pallof Press',
+      shortName: 'Day 3',
+      title: 'Full Body 3',
+      subtitle: 'Leg Ext · Incline DB · Cable Row · Face Pull · Conc. Curl · Shrugs · Pallof',
       estimatedMin: '50 min',
       warmup: [
         {
-          id: 'wu-c-1',
+          id: 'wu-3-1',
           name: 'Walk or Cycle Easily',
           prescription: '3 min · easy pace',
           note: 'Walking to the gym counts.'
         },
         {
-          id: 'wu-c-2',
-          name: '10 Hip Hinges + 8 Sit-to-Stands',
-          prescription: 'No weight · from a bench',
-          note: 'Wake up glutes and legs.'
-        },
-        {
-          id: 'wu-c-3',
-          name: '10 Arm Circles Each Way + 1–2 Light Warm-Up Sets',
+          id: 'wu-3-2',
+          name: 'Dynamic Mobility + 1–2 Light Sets',
           prescription: '2 min · first exercise light',
-          note: 'Prep hips, chest, and shoulders.'
+          note: 'Warm up knees and shoulders before working sets.'
         }
       ],
       exercises: [
         {
-          slotId: 'c-1',
-          muscle: 'Glutes & Hamstrings',
+          slotId: 'd3-1',
+          muscle: 'Quads',
           sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          tempo: 'Start 50 kg total',
-          startPlaceholder: '50',
+          reps: '10',
+          restSec: 90,
+          tempo: '90 kg',
+          defaultWeight: '90',
+          defaultReps: '10',
+          startPlaceholder: '90',
           variants: [
             {
-              id: 'hip-thrust',
-              name: 'Barbell Hip Thrust',
-              badge: 'Start: 50 kg total · Rest 2 min',
+              id: 'leg-extension',
+              name: 'Leg Extension',
+              badge: '90 kg',
               cues: [
-                '50 kg total (20 kg bar + 15 kg per side). Upper back on bench, padded bar below your belly.',
-                'Shins vertical at the top, chin slightly tucked, squeeze glutes 1s, lower slowly.',
-                'Use the hip thrust machine if the bar is uncomfortable.'
+                'Align knees with machine pivot; lift and lower with full control.',
+                'Avoid snapping into lock-out.'
               ]
             },
             {
-              id: 'hip-thrust-machine',
-              name: 'Hip Thrust Machine',
-              badge: 'Swap · Machine',
-              cues: [
-                'Drive through heels, pause 1 second at top, lower slowly.'
-              ]
-            },
-            {
-              id: 'db-glute-bridge',
-              name: 'Dumbbell Glute Bridge',
+              id: 'goblet-squat',
+              name: 'Goblet Squat',
               badge: 'Swap · Dumbbell',
-              cues: [
-                'Rest dumbbell across hips, squeeze glutes at top.'
-              ]
+              cues: ['Wide stance, controlled depth.']
             }
           ]
         },
         {
-          slotId: 'c-2',
+          slotId: 'd3-2',
           muscle: 'Chest',
           sets: 3,
-          reps: '8–10',
-          restSec: 120,
-          tempo: 'Start 50 kg total',
-          startPlaceholder: '50',
+          reps: '10',
+          restSec: 90,
+          tempo: '25 kg DB / side',
+          defaultWeight: '25',
+          defaultReps: '10',
+          startPlaceholder: '25',
           variants: [
             {
-              id: 'bench-press',
-              name: 'Bench Press',
-              badge: 'Start: 50 kg total · Rest 2 min',
+              id: 'incline-db-press',
+              name: 'Incline DB Press',
+              badge: '25 kg DB each side',
               cues: [
-                '50 kg total (20 kg bar + 15 kg per side). Feet flat, shoulder blades back.',
-                'Lower to mid-chest for 2 seconds; exhale as you push.',
-                'Use safety pins or ask for a spotter.'
+                '25 kg dumbbell per hand on a ~30° incline bench.',
+                'Elbows at ~45°, wrists straight, lower under control.'
               ]
             },
             {
               id: 'machine-chest-press',
               name: 'Machine Chest Press',
               badge: 'Swap · Machine',
-              cues: [
-                'Handles at mid-chest, shoulder blades back, controlled return.'
-              ]
+              cues: ['Handles at mid-chest, controlled return.']
             }
           ]
         },
         {
-          slotId: 'c-3',
+          slotId: 'd3-3',
           muscle: 'Back',
           sets: 3,
-          reps: '8–12',
+          reps: '10',
           restSec: 90,
-          tempo: 'Start 45 kg',
-          startPlaceholder: '45',
+          tempo: '70 kg',
+          defaultWeight: '70',
+          defaultReps: '10',
+          startPlaceholder: '70',
           variants: [
             {
               id: 'cable-row',
-              name: 'Seated Cable Row',
-              badge: 'Start: 45 kg · Rest 90s',
+              name: 'Cable Row',
+              badge: '70 kg',
               cues: [
-                'Sit tall and pull to your belly button with a neutral grip.',
+                'Sit tall, pull handle toward belly button with a neutral grip.',
                 'Return slowly without rounding your back.'
               ]
             },
             {
-              id: 'machine-row',
-              name: 'Machine Row',
+              id: 'machine-chest-supported-row',
+              name: 'Machine Chest-Supported Row',
               badge: 'Swap · Machine',
-              cues: [
-                'Chest supported, neutral grip, pause 1s at the back.'
-              ]
+              cues: ['Chest on pad, pull elbows back.']
             }
           ]
         },
         {
-          slotId: 'c-4',
-          muscle: 'Quads',
+          slotId: 'd3-4',
+          muscle: 'Rear Shoulders & Upper Back',
           sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          tempo: 'Start 40 kg · 3s up / 3s down',
-          startPlaceholder: '40',
+          reps: '10',
+          restSec: 60,
+          tempo: '35 kg',
+          defaultWeight: '35',
+          defaultReps: '10',
+          startPlaceholder: '35',
           variants: [
             {
-              id: 'leg-extension',
-              name: 'Leg Extension, Slow',
-              badge: 'Start: 40 kg · Rest 90s',
+              id: 'face-pull',
+              name: 'Face Pull',
+              badge: '35 kg',
               cues: [
-                'Lift for 3 seconds, lower for 3 seconds.',
-                'Do not kick or lock hard at the top.',
-                'Skip it if your knee goes above 3/10.'
+                'Rope at face height; pull toward your forehead with elbows wide.',
+                'Squeeze upper back briefly and return smoothly.'
               ]
             },
             {
-              id: 'wall-sit',
-              name: 'Wall Sit (20–30 s)',
-              badge: 'Swap · Knee-friendly',
-              cues: [
-                'Back against wall, comfortable knee bend, hold 20–30 seconds.'
-              ]
+              id: 'reverse-pec-deck',
+              name: 'Reverse Pec Deck',
+              badge: 'Swap · Machine',
+              cues: ['Neutral handles, squeeze shoulder blades together.']
             }
           ]
         },
         {
-          slotId: 'c-5',
-          muscle: 'Arms Superset',
+          slotId: 'd3-5',
+          muscle: 'Biceps',
           sets: 3,
-          reps: '10–15',
-          restSec: 90,
-          tempo: 'Start 8 each / 12.5 kg',
-          startPlaceholder: '8 / 12.5',
+          reps: '10',
+          restSec: 60,
+          tempo: '15 kg',
+          defaultWeight: '15',
+          defaultReps: '10',
+          startPlaceholder: '15',
           variants: [
             {
-              id: 'db-curl-overhead-triceps',
-              name: 'DB Curl + Overhead Cable Triceps',
-              badge: 'Start: 8 kg each / 12.5 kg · Rest 90s',
+              id: 'concentration-curl',
+              name: 'Concentration Curl',
+              badge: '15 kg',
               cues: [
-                'DB curl (8 kg per hand): elbows still, lower for 3s. Switch to hammer curls if elbow hurts.',
-                'Overhead cable triceps (12.5 kg): face away from cable, elbows forward, straighten fully and return slowly.',
-                'Alternate curls and triceps extensions back-to-back, then rest 90s.'
+                'Brace upper arm against inner thigh; curl strictly with no swing.',
+                'Lower slowly for 2–3 seconds.'
               ]
             },
             {
-              id: 'hammer-curl-triceps-pushdown',
-              name: 'Hammer Curl + Triceps Rope Pushdown',
-              badge: 'Swap · Elbow-friendly',
-              cues: [
-                'Neutral grip on both exercises if elbow prefers it.'
-              ]
+              id: 'biceps-curl',
+              name: 'Biceps Curl',
+              badge: 'Swap · Standing/Seated',
+              cues: ['Elbows still at sides, controlled reps.']
             }
           ]
         },
         {
-          slotId: 'c-6',
+          slotId: 'd3-6',
+          muscle: 'Traps & Upper Back',
+          sets: 3,
+          reps: '10',
+          restSec: 60,
+          tempo: '30 kg DB / side',
+          defaultWeight: '30',
+          defaultReps: '10',
+          startPlaceholder: '30',
+          variants: [
+            {
+              id: 'db-shrugs',
+              name: 'DB Shrugs',
+              badge: '30 kg DB each side',
+              cues: [
+                '30 kg dumbbell per hand. Lift shoulders straight up toward ears (no rolling).',
+                'Pause 1 second at the top and lower slowly.'
+              ]
+            },
+            {
+              id: 'machine-shrugs',
+              name: 'Machine / Smith Shrugs',
+              badge: 'Swap · Machine',
+              cues: ['Straight vertical shrug, 1s pause at top.']
+            }
+          ]
+        },
+        {
+          slotId: 'd3-7',
           muscle: 'Core',
           sets: 3,
-          reps: '10–12 / side',
+          reps: '10 / side',
           restSec: 60,
-          tempo: 'Start 20 kg',
-          startPlaceholder: '20',
+          tempo: '30 kg / side',
+          defaultWeight: '30',
+          defaultReps: '10',
+          startPlaceholder: '30',
           variants: [
             {
               id: 'pallof-press',
               name: 'Pallof Press',
-              badge: 'Start: 20 kg · Rest 60s',
+              badge: '30 kg each side',
               cues: [
-                'Stand sideways to the cable, hands at your chest.',
-                'Press straight out and do not let the cable rotate you; exhale as you press.'
+                'Stand sideways to chest-height cable, hands at sternum.',
+                'Press straight out and resist rotation; 10 reps per side.'
               ]
             },
             {
-              id: 'dead-bug',
-              name: 'Dead Bug',
+              id: 'plank',
+              name: 'Plank',
               badge: 'Swap · Bodyweight',
-              cues: [
-                'Keep lower back flat on the floor while extending opposite arm and leg slowly.'
-              ]
+              cues: ['Brace core and breathe steadily.']
             }
           ]
         }

@@ -157,9 +157,11 @@
       const sets = [];
       for (let i = 0; i < ex.sets; i++) {
         const lastSet = last?.sets?.[i] || last?.sets?.[last.sets.length - 1];
+        const savedWeight = lastSet?.weight;
+        const savedReps = lastSet?.reps;
         sets.push({
-          weight: lastSet?.weight ?? '',
-          reps: lastSet?.reps ?? '',
+          weight: savedWeight !== undefined && savedWeight !== '' ? savedWeight : (ex.defaultWeight ?? ''),
+          reps: savedReps !== undefined && savedReps !== '' ? savedReps : (ex.defaultReps ?? ''),
           done: false
         });
       }
@@ -593,7 +595,7 @@
         const isTimed = /\d+\s*s\b/.test(ex.reps);
         const isDist = /\d+\s*m\b/.test(ex.reps);
         const repHeader = isDist ? 'Meters' : isTimed ? 'Sec' : 'Reps';
-        const isBodyweight = ['plank', 'plank-hands-bench', 'bodyweight-box-squat', 'wall-sit', 'dead-bug'].includes(variant.id);
+        const isBodyweight = ['plank', 'plank-hands-bench', 'leg-raises', 'knee-raises', 'bodyweight-box-squat', 'wall-sit', 'dead-bug'].includes(variant.id);
         const weightPlaceholder = isBodyweight ? 'BW' : (ex.startPlaceholder || unit);
 
         return `
